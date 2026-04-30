@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Jaanan ❤️</title>
+
+<style>
+body {
+    margin:0;
+    overflow:hidden;
+    font-family: Arial;
+    color:white;
+    text-align:center;
+    background:#0f172a;
+}
+
+/* BACKGROUND CANVAS */
+canvas {
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-2;
+}
+
+/* STARS */
+.star {
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+    z-index:-1;
+}
+
+@keyframes twinkle {
+    from {opacity:0.3;}
+    to {opacity:1;}
+}
+
+/* PAGES */
+.page {
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+#page2, #page3, #page4 {
+    display:none;
+}
+
+/* BUTTON */
+button {
+    padding:10px 20px;
+    border:none;
+    background:#ff8fab;
+    border-radius:20px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+/* GLOW OVERLAY */
+#glow {
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle, rgba(255,105,180,0.3), transparent);
+    opacity:0;
+    transition:1s;
+}
+
+/* IMAGE PULSE */
+.special-img {
+    width:150px;
+    border-radius:20px;
+    box-shadow:0 0 10px pink;
+    cursor:pointer;
+    animation:pulse 2s infinite;
+    transition:0.5s;
+}
+
+@keyframes pulse {
+    0% { box-shadow:0 0 10px pink; }
+    50% { box-shadow:0 0 25px hotpink; }
+    100% { box-shadow:0 0 10px pink; }
+}
+
+.special-img.active {
+    transform:scale(1.1);
+    box-shadow:0 0 40px hotpink;
+}
+
+/* BIG TEXT */
+.bigLove {
+    font-size:30px;
+    color:#ff4d6d;
+    animation:glowText 1.5s infinite alternate;
+}
+
+@keyframes glowText {
+    from { text-shadow:0 0 10px pink; }
+    to { text-shadow:0 0 25px red; }
+}
+
+/* GIF */
+img {
+    margin-top:20px;
+}
+
+/* HEART RAIN */
+.float-heart {
+    position:fixed;
+    bottom:0;
+    font-size:20px;
+    animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform:translateY(0); opacity:1; }
+    to { transform:translateY(-100vh); opacity:0; }
+}
+
+/* LYRICS */
+#lyrics {
+    max-width:80%;
+    font-size:20px;
+    line-height:1.8;
+}
+
+/* FADE + ZOOM */
+.fade {
+    animation:fadeIn 1s ease-in-out;
+}
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.zoom {
+    animation:zoomIn 1.5s ease;
+}
+@keyframes zoomIn {
+    from {transform:scale(0.5); opacity:0;}
+    to {transform:scale(1); opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+<div id="glow"></div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <h1>For My Jaanan❤️</h1>
+    <p>Tausif Rahman…</p>
+    <p>I made this just for you 💻❤️</p>
+    <button onclick="openPage()">Open 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <p id="typing"></p>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <button onclick="goToLyrics()">Next ❤️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <div id="lyrics"></div>
+    <button id="finalBtn" onclick="openFinal()" style="display:none;">Click here 💌</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+
+    <h1 class="bigLove">Love you jaan to the <br>square of infinity</i> ❤️</h1>
+
+
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b7c9e.mp3">
+</audio>
+
+<script>
+
+/* STARS */
+function createStars(){
+    for(let i=0;i<80;i++){
+        let star=document.createElement("div");
+        star.className="star";
+        star.style.top=Math.random()*100+"vh";
+        star.style.left=Math.random()*100+"vw";
+        document.body.appendChild(star);
+    }
+}
+createStars();
+
+/* PAGE FLOW */
+function openPage(){
+    document.getElementById("page1").style.display="none";
+    document.getElementById("page2").style.display="flex";
+
+    typeText();
+
+    let music=document.getElementById("bgMusic");
+    music.volume=0.4;
+    music.play();
+}
+
+function goToLyrics(){
+    document.getElementById("page2").style.display="none";
+    document.getElementById("page3").style.display="flex";
+    startLyrics();
+}
+
+function openFinal(){
+    document.getElementById("page3").style.display="none";
+    document.getElementById("page4").style.display="flex";
+    startHeartRain();
+}
+
+/* IMAGE CLICK */
+function glowImage(img){
+    img.classList.add("active");
+}
+
+/* TYPING */
+let text=`I may not be perfect in coding...
+
+but I made this just for you 💻❤️
+
+Every line here is for you 💖`;
+
+let i=0;
+function typeText(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typeText,50);
+    }
+}
+
+/* LYRICS */
+let lines=[
+"Kahe na chahe tu mujhe 💖",
+"Karunga tujhe ishq main ❤️",
+"Mujhe ye parwaah nahi ✨",
+"Jo bhi ho mera anjaam 😌",
+"Tu chahiye mujhe 💞",
+"Jo bhi saza mile 💫",
+"Parwaah hai phir kise ❤️",
+"Anjaam ki 😌",
+"Tu hi armaan 💖",
+"Tu hi sach hai ❤️",
+"Main ye dil pe likh chuki hu 💌",
+"Tu mera hai… 💞",
+"Tu mera hai 😌"
+];
+
+function startLyrics(){
+    let i=0;
+    let box=document.getElementById("lyrics");
+
+    let interval=setInterval(()=>{
+        if(i<lines.length){
+            let p=document.createElement("div");
+            p.innerHTML=lines[i];
+            p.classList.add("fade");
+
+            if(i===0){p.classList.add("zoom");}
+
+            box.appendChild(p);
+            i++;
+        } else {
+            clearInterval(interval);
+            document.getElementById("finalBtn").style.display="block";
+        }
+    },1500);
+}
+
+/* HEART RAIN */
+function startHeartRain(){
+    setInterval(()=>{
+        let heart=document.createElement("div");
+        heart.innerHTML="";
+        heart.className="float-heart";
+        heart.style.left=Math.random()*100+"vw";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    },300);
+}
+
+/* BACKGROUND BUBBLES */
+let canvas=document.getElementById("bg");
+let ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let bubbles=[];
+for(let i=0;i<60;i++){
+    bubbles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*4+1,
+        d:Math.random()*1
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="rgba(255,182,193,0.7)";
+    
+    bubbles.forEach(b=>{
+        ctx.beginPath();
+        ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+        ctx.fill();
+
+        b.y-=b.d;
+        if(b.y<0){
+            b.y=canvas.height;
+            b.x=Math.random()*canvas.width;
+        }
+    });
+
+    requestAnimationFrame(draw);
+}
+draw();
+
+</script>
+
+</body>
+</html>
